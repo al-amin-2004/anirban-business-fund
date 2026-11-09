@@ -14,7 +14,6 @@ import Loader from "@/components/ui/loader";
 const Page = () => {
   const { allTransactions, loading } = useAllTransactions();
   const [isGrid, setIsGrid] = useState<boolean>(true);
-
   const [requestType, setRequestType] = useState<"all" | RequestTypes>("all");
   const [filterDate, setFilterDate] = useState<"all" | Date>("all");
 
