@@ -3,10 +3,10 @@
 import { useMemo, useState } from "react";
 import { IAccount, Status } from "@/types";
 import { EllipsisVertical } from "lucide-react";
+import { useAllUsers } from "@/providers/AllUsersContext";
 import { useAllAccounts } from "@/providers/AllAccountsContext";
 import { Option, Select } from "@/app/_components/ui/Select";
 import { accStatus } from "@/constants/account";
-import { useAllUsers } from "@/providers/AllUsersContext";
 import { createMapById } from "@/helpers/createMapById";
 import { cn } from "cn";
 import Loader from "@/components/ui/loader";
@@ -43,14 +43,17 @@ const Page = () => {
 
       const matchSearch =
         account.accName.toLowerCase().includes(keyword) ||
-        account.accNumber.toLowerCase().includes(keyword);
+        account.accNumber.toLowerCase().includes(keyword) ||
+        createMap[account.userId.toString()]?.username
+          .toLowerCase()
+          .includes(keyword);
 
       const matchStatus =
         statusFilter === "all" || account.status === statusFilter;
 
       return matchSearch && matchStatus;
     });
-  }, [allAccounts, search, statusFilter]);
+  }, [allAccounts, search, statusFilter, createMap]);
 
   if (loading) {
     return (
@@ -72,10 +75,10 @@ const Page = () => {
       <section className="flex items-center gap-4">
         <Input
           type="text"
-          placeholder="Search by account name or number..."
+          placeholder="Search by acc name, acc number, owner's username..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="md:max-w-90"
+          className="md:max-w-100"
         />
 
         <Select
