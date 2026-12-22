@@ -38,7 +38,7 @@ export const accountNameValidation = z.object({
     .string()
     .trim()
     .min(2, "Account name is required")
-    .max(20, "Account name must be 20 characters or fewer"),
+    .max(30, "Account name must be 30 characters or fewer"),
 });
 
 export const amount = z

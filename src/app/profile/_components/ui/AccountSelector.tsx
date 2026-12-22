@@ -62,7 +62,7 @@ export default function AccountSelector({ className }: { className?: string }) {
                   <CreditCard className="size-5" />
                 </div>
 
-                <div className="flex-1">
+                <div className="overflow-hidden">
                   <p className="truncate font-medium">{account.accName}</p>
                   <p className="text-xs text-muted-foreground">
                     •••• {account.accNumber.slice(-4)}
