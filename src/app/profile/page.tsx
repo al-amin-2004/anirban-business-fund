@@ -10,6 +10,7 @@ import { blood, country, gender } from "@/constants/user";
 import { Option, Select } from "../_components/ui/Select";
 import { useForm } from "react-hook-form";
 import { updateProfileSchema } from "@/schemas/UpdateProfileSchema";
+import { Greetings } from "../_components/ui/greetings";
 import ErrorMessage from "../_components/ui/ErrorMessage";
 import Image from "next/image";
 import z from "zod";
@@ -261,7 +262,7 @@ const Profile = () => {
 
         {/* Bottom information */}
         <div className="flex flex-wrap items-center justify-between sm:justify-start gap-x-10 gap-y-3 text-sm border-t bg-black/5 p-4 md:px-8">
-          <span className="font-medium">Good Morning 👋</span>
+          <Greetings />
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="size-4 text-[#D4A72C]" />
             <span className="text-white/60">Status</span>
@@ -358,7 +359,6 @@ const Profile = () => {
               </div>
             </CardContent>
           </Card>
-
         </div>
 
         {/* RIGHT */}
