@@ -92,7 +92,7 @@ const EditAccount: FC<EditAccountProps> = ({
   };
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="min-w-2xl">
+      <DialogContent className="md:min-w-2xl z-99">
         <DialogHeader className="border-b pb-2.5">
           <DialogTitle>Edit {title}</DialogTitle>
           <DialogDescription>
@@ -100,7 +100,7 @@ const EditAccount: FC<EditAccountProps> = ({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-4">
           {/* First Name */}
           <div>
             <label htmlFor="accName">Account Name</label>

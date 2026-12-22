@@ -69,7 +69,7 @@ const ChangeStatus: FC<ChangeStatusProps> = ({
   };
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="sm:max-w-md z-99">
         <DialogHeader className="border-b pb-2.5">
           <DialogTitle>Change {title} Status</DialogTitle>
           <DialogDescription className="text-xs">

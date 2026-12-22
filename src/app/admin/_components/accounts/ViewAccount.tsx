@@ -45,7 +45,7 @@ const ViewAccount: FC<ViewAccountProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="min-w-2xl">
+      <DialogContent className="md:min-w-2xl z-99">
         <DialogHeader className="border-b pb-2.5">
           <DialogTitle>{title} Profile</DialogTitle>
           <DialogDescription>
@@ -73,13 +73,13 @@ const ViewAccount: FC<ViewAccountProps> = ({
         </div>
 
         {/* ===== STATS ===== */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid sm:grid-cols-3 gap-3">
           <StatBox label="Deposit" value={`৳ ${account.totalDeposit}`} />
           <StatBox label="Profit" value={`৳ ${account.totalProfit}`} />
           <StatBox label="Balance" value={`৳ ${account.currentBalance}`} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4 text-sm">
           <DialogInfoRow
             label="Owner Name"
             value={createMap[account.userId.toString()].username}
