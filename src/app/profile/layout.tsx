@@ -23,7 +23,7 @@ export default async function ProfileLayout({
 
             <div className="flex-1 overflow-y-scroll">
               <ProfileHeader />
-              <section className="px-6 lg:px-14">{children}</section>
+              <section className="px-5 sm:px-6 lg:px-14">{children}</section>
             </div>
           </main>
         </SidebarProvider>
