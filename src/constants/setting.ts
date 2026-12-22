@@ -24,7 +24,7 @@ export const securityPrivacy: SecurityPrivacyType[] = [
     description: "Update your account password for better security.",
     icon: LockKeyhole,
     action: "Change",
-    href: "/profile/settings",
+    href: "/profile/settings/change-password",
   },
   {
     title: "Add Number",

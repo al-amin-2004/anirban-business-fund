@@ -269,7 +269,7 @@ const SectionComponent: FC<ISectionComponent> = ({
   return (
     <section
       className={cn(
-        "rounded-2xl border bg-card shadow-sm p-2.5 md:p-5",
+        "rounded-2xl border bg-card shadow-sm p-2.5 md:p-5 h-fit",
         className,
       )}
     >
