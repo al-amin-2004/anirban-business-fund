@@ -123,7 +123,9 @@ export async function POST(request: Request) {
       identification: { birthId, nid, dateOfBirth },
     });
 
-    user.role = "member";
+    if (user.role !== "admin") {
+      user.role = "member";
+    }
     await user.save();
 
     return Response.json(
