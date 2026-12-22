@@ -101,9 +101,13 @@ const Page = () => {
             <tr>
               <th className="border-x w-1/18">#</th>
               <th className="border-x w-4/18">Account Name</th>
-              <th className="border-x w-4/18">Account Number</th>
-              <th className="border-x w-4/18">Owner&apos;s Username</th>
-              <th className="border-x w-3/18">Status</th>
+              <th className="border-x w-4/18 hidden lg:table-cell">
+                Account Number
+              </th>
+              <th className="border-x w-4/18 hidden xl:table-cell">
+                Owner&apos;s Username
+              </th>
+              <th className="border-x w-3/18 hidden lg:table-cell">Status</th>
               <th className="border-x w-2/18">Action</th>
             </tr>
           </thead>
@@ -115,13 +119,13 @@ const Page = () => {
               >
                 <td className="px-2 border-x">{i + 1}</td>
                 <td className="px-2 border-x text-start">{account.accName}</td>
-                <td className="px-2 border-x text-start">
+                <td className="px-2 border-x text-start hidden lg:table-cell">
                   {account.accNumber}
                 </td>
-                <td className="px-2 border-x text-start">
+                <td className="px-2 border-x text-start hidden xl:table-cell">
                   {createMap[account.userId.toString()]?.username}
                 </td>
-                <td className="px-2 border-x">
+                <td className="px-2 border-x hidden lg:table-cell">
                   <div
                     className={cn(
                       "w-full mx-auto flex items-center justify-center gap-1.5 px-2 py-1.5 rounded uppercase",

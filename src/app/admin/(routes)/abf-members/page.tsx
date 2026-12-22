@@ -74,8 +74,8 @@ const Page = () => {
             <tr>
               <th className="border-x w-1/16">#</th>
               <th className="border-x w-4/16">Name</th>
-              <th className="border-x w-3/16">Username</th>
-              <th className="border-x w-4/16">Email</th>
+              <th className="border-x w-3/16 hidden lg:table-cell">Username</th>
+              <th className="border-x w-4/16 hidden xl:table-cell">Email</th>
               <th className="border-x w-2/16">Account length</th>
               <th className="border-x w-2/16">Action</th>
             </tr>
@@ -88,8 +88,12 @@ const Page = () => {
               >
                 <td className="px-2 border-x">{i + 1}</td>
                 <td className="px-2 border-x text-start">{member.fullName}</td>
-                <td className="px-2 border-x text-start">{member.username}</td>
-                <td className="px-2 border-x text-start">{member.email}</td>
+                <td className="px-2 border-x text-start hidden lg:table-cell">
+                  {member.username}
+                </td>
+                <td className="px-2 border-x text-start hidden xl:table-cell">
+                  {member.email}
+                </td>
                 <td className="px-2 border-x">
                   {allAccounts.filter((acc) => acc.userId === member._id)
                     ?.length || 0}

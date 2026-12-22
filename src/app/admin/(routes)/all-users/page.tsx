@@ -92,9 +92,11 @@ const Page = () => {
             <tr>
               <th className="border-x w-1/20">#</th>
               <th className="border-x w-5/20">Name</th>
-              <th className="border-x w-4/20">Username</th>
-              <th className="border-x w-5/20 ">Email</th>
-              <th className="border-x w-3/20">Role</th>
+              <th className="border-x w-4/20 hidden sm:table-cell md:hidden lg:table-cell">
+                Username
+              </th>
+              <th className="border-x w-5/20 hidden xl:table-cell">Email</th>
+              <th className="border-x w-3/20 hidden lg:table-cell">Role</th>
               <th className="border-s w-2/20">Action</th>
             </tr>
           </thead>
@@ -106,9 +108,13 @@ const Page = () => {
               >
                 <td className="px-2 border-x">{i + 1}</td>
                 <td className="px-2 border-x text-start">{user.fullName}</td>
-                <td className="px-2 border-x text-start">{user.username}</td>
-                <td className="px-2 border-x text-start">{user.email}</td>
-                <td className="px-2 border-x">
+                <td className="px-2 border-x text-start hidden sm:table-cell md:hidden lg:table-cell">
+                  {user.username}
+                </td>
+                <td className="px-2 border-x text-start hidden xl:table-cell">
+                  {user.email}
+                </td>
+                <td className="px-2 border-x hidden lg:table-cell">
                   <RoleBadge role={user.role} />
                 </td>
                 <td className="px-2 border-x">
