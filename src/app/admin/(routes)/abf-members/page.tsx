@@ -84,7 +84,7 @@ const Page = () => {
             {filteredMembers.map((member, i) => (
               <tr
                 key={member._id}
-                className="h-10 border-t text-center even:bg-muted-foreground/5"
+                className="h-10 border-t text-center even:bg-muted-foreground/5 hover:text-accent"
               >
                 <td className="px-2 border-x">{i + 1}</td>
                 <td className="px-2 border-x text-start">{member.fullName}</td>

@@ -151,7 +151,7 @@ const Page = () => {
               {filteredTransactions.map((transaction) => (
                 <tr
                   key={transaction._id}
-                  className="h-10 border-t text-center even:bg-muted-foreground/5"
+                  className="h-10 border-t text-center even:bg-muted-foreground/5 hover:text-accent"
                 >
                   <td className="px-2 border-x uppercase">
                     {transaction.transactionType}
