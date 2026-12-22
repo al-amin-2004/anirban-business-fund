@@ -92,7 +92,7 @@ const AdminSidebar = () => {
         <div className="p-2.5 rounded-full">
           <Undo2 />
         </div>
-        <p>{open && !navOpen && "Back to Home"}</p>
+        <p>{open && "Back to Home"}</p>
       </Link>
     </aside>
   );
