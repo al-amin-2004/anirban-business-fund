@@ -29,7 +29,7 @@ export default async function ProfileLayout({
                   role: auth.role ?? "",
                 }}
               />
-              <section className="px-5 sm:px-6 lg:px-14">{children}</section>
+              <section className="px-4 sm:px-6 lg:px-14">{children}</section>
             </div>
           </main>
         </SidebarProvider>

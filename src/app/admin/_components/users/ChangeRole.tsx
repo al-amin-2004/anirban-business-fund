@@ -62,7 +62,7 @@ const ChangeRole: FC<ChangeRoleProps> = ({ user, open, onClose, title }) => {
   };
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="md:max-w-md z-99">
         <DialogHeader className="border-b pb-2.5">
           <DialogTitle>Change {title} Role</DialogTitle>
           <DialogDescription className="text-xs">

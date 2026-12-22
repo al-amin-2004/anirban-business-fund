@@ -130,7 +130,7 @@ const CreateAccount = ({ open, onClose, user }: CreateAccountProps) => {
         if (!nextOpen) closeDialog();
       }}
     >
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto md::max-w-2xl z-99">
         <DialogHeader>
           <DialogTitle>Create Account</DialogTitle>
           <DialogDescription>

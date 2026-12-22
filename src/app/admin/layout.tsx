@@ -28,7 +28,7 @@ export default async function AdminLayout({
 
               <div className="flex-1 overflow-y-scroll">
                 <AdminHeader />
-                <section className="px-5 sm:px-6 lg:px-14">{children}</section>
+                <section className="px-4 sm:px-6 lg:px-14">{children}</section>
               </div>
             </main>
           </SidebarProvider>

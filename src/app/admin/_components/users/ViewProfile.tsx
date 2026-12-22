@@ -39,7 +39,7 @@ const ViewProfile: FC<ViewProfileProps> = ({ user, open, onClose, title }) => {
   if (!user) return null;
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="min-w-2xl">
+      <DialogContent className="md:min-w-2xl z-99">
         <DialogHeader className="border-b pb-2.5">
           <DialogTitle>{title} Profile</DialogTitle>
           <DialogDescription>
@@ -77,7 +77,7 @@ const ViewProfile: FC<ViewProfileProps> = ({ user, open, onClose, title }) => {
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4 text-sm">
           <div className="space-y-1">
             <DialogInfoRow label="Name" value={user.fullName} />
             <DialogInfoRow label="Username" value={user.username} />

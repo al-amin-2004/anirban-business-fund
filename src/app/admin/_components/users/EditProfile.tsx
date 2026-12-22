@@ -127,7 +127,7 @@ const EditProfile: FC<EditProfileProps> = ({ user, open, onClose, title }) => {
   };
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="min-w-2xl">
+      <DialogContent className="md:min-w-2xl z-99 max-h-[85vh] overflow-y-scroll">
         <DialogHeader className="border-b pb-2.5">
           <DialogTitle>Edit {title} Profile</DialogTitle>
           <DialogDescription>
