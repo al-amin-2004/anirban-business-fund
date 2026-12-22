@@ -129,13 +129,9 @@ const Page = () => {
                       <DropdownMenuItem onClick={() => setChangeRole(user)}>
                         Change Role
                       </DropdownMenuItem>
-                      {user.role === "user" && (
-                        <DropdownMenuItem
-                          onClick={() => setCreateAccOpen(user)}
-                        >
-                          Create Account
-                        </DropdownMenuItem>
-                      )}
+                      <DropdownMenuItem onClick={() => setCreateAccOpen(user)}>
+                        Create Account
+                      </DropdownMenuItem>
                       <DropdownMenuItem disabled>Delete User</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

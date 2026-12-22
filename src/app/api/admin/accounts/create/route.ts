@@ -100,13 +100,6 @@ export async function POST(request: Request) {
       );
     }
 
-    if (user.role !== "user") {
-      return Response.json(
-        { success: false, message: "User is not eligible for an account" },
-        { status: 409 },
-      );
-    }
-
     const trimedName = accName.trim();
 
     const existingAccountName = await AccountModel.findOne({
