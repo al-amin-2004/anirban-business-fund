@@ -3,7 +3,11 @@ import jwt, { JwtPayload } from "jsonwebtoken";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-export type DecodedToken = JwtPayload & { userId: string; role: string };
+export type DecodedToken = JwtPayload & {
+  userId: string;
+  fullName: string;
+  role: string;
+};
 
 export async function getAuthUser() {
   // Get cookies ===
@@ -22,7 +26,12 @@ export async function getAuthUser() {
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET) as DecodedToken;
-    return { success: true, userId: decoded.userId, role: decoded.role };
+    return {
+      success: true,
+      userId: decoded.userId,
+      fullName: decoded.fullName,
+      role: decoded.role,
+    };
   } catch (error) {
     console.error(error);
     return { success: false, status: 401, message: "Invalid auth token" };

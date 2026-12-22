@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useUser } from "@/providers/UserContext";
 import { useAccounts } from "@/providers/AccountContext";
 import { useSidebar } from "@/providers/SidebarContext";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
 import { ChevronDown, PanelLeft, PanelRight, User } from "lucide-react";
 import AccountSelector from "@/app/profile/_components/ui/AccountSelector";
@@ -29,8 +28,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const ProfileHeader = () => {
-  const { user, loading } = useUser();
+const ProfileHeader = ({
+  authInfo,
+}: {
+  authInfo: { fullName: string; role: string };
+}) => {
+  const { user } = useUser();
   const { accounts } = useAccounts();
   const { open, toggle } = useSidebar();
   const [showLogoutDialog, setShowLogoutDialog] = useState<boolean>(false);
@@ -50,39 +53,29 @@ const ProfileHeader = () => {
 
         <DropdownMenu>
           <DropdownMenuTrigger>
-            {loading ? (
-              <div className="flex items-center space-x-3">
-                <Skeleton className="size-10 rounded-full" />
-                <div className="space-y-2 hidden md:block">
-                  <Skeleton className="h-4 w-37.5" />
-                  <Skeleton className="h-4 w-20" />
-                </div>
-              </div>
-            ) : (
-              <div className="text-start md:px-2 md:py-1.5 rounded-full border flex items-center gap-3 cursor-pointer">
-                {user?.avatar ? (
-                  <Image
-                    src={user.avatar}
-                    width={300}
-                    height={300}
-                    alt="Profile Picture"
-                    className="size-9 ring-2 ring-ring rounded-full"
-                  />
-                ) : (
-                  <User className="size-9 p-1 ring-2 ring-ring rounded-full" />
-                )}
+            <div className="text-start md:px-2 md:py-1.5 rounded-full border flex items-center gap-3 cursor-pointer">
+              {user?.avatar ? (
+                <Image
+                  src={user.avatar}
+                  width={300}
+                  height={300}
+                  alt="Profile Picture"
+                  className="size-9 ring-2 ring-ring rounded-full"
+                />
+              ) : (
+                <User className="size-9 p-1 ring-2 ring-ring rounded-full" />
+              )}
 
-                <Separator orientation="vertical" className="hidden md:block" />
+              <Separator orientation="vertical" className="hidden md:block" />
 
-                <div className="hidden md:block">
-                  <h2 className="font-semibold text-sm leading-4 tracking-wider">
-                    {user?.fullName}
-                  </h2>
-                  <p className="text-xs text-accent ">{user?.role}</p>
-                </div>
-                <ChevronDown className="hidden md:block size-5 ms-2.5" />
+              <div className="hidden md:block">
+                <h2 className="font-semibold text-sm leading-4 tracking-wider">
+                  {authInfo?.fullName}
+                </h2>
+                <p className="text-xs text-accent ">{authInfo?.role}</p>
               </div>
-            )}
+              <ChevronDown className="hidden md:block size-5 ms-2.5" />
+            </div>
           </DropdownMenuTrigger>
 
           <DropdownMenuContent
@@ -107,10 +100,10 @@ const ProfileHeader = () => {
 
                 <div>
                   <h2 className="font-semibold text-sm leading-4 tracking-wider">
-                    {user?.fullName}
+                    {authInfo?.fullName}
                   </h2>
                   <p className="text-xs text-primary-foreground">
-                    {user?.role}
+                    {authInfo?.role}
                   </p>
                 </div>
               </DropdownMenuItem>
@@ -120,7 +113,7 @@ const ProfileHeader = () => {
               <AccountSelector className="w-full justify-between" />
             )}
 
-            {user?.role === "admin" && (
+            {authInfo?.role === "admin" && (
               <div>
                 <Link href="/admin">
                   <DropdownMenuItem className="cursor-pointer">

@@ -12,6 +12,7 @@ export default async function ProfileLayout({
   children: React.ReactNode;
 }) {
   const auth = await getAuthUser();
+
   if (!auth.success) redirect("/signin");
 
   return (
@@ -22,7 +23,12 @@ export default async function ProfileLayout({
             <ProfileSidebar />
 
             <div className="flex-1 overflow-y-scroll">
-              <ProfileHeader />
+              <ProfileHeader
+                authInfo={{
+                  fullName: auth.fullName ?? "",
+                  role: auth.role ?? "",
+                }}
+              />
               <section className="px-5 sm:px-6 lg:px-14">{children}</section>
             </div>
           </main>
