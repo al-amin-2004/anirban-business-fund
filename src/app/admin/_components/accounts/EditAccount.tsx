@@ -101,7 +101,7 @@ const EditAccount: FC<EditAccountProps> = ({
         </DialogHeader>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-4">
-          {/* First Name */}
+          {/* Account Name */}
           <div>
             <label htmlFor="accName">Account Name</label>
             <Input id="accName" {...register("accName")} />
@@ -110,10 +110,15 @@ const EditAccount: FC<EditAccountProps> = ({
             )}
           </div>
 
-          {/* Username */}
+          {/* Account Number */}
           <div>
-            <label htmlFor="accNumber">Account Number</label>
-            <Input id="accNumber" {...register("accNumber")} />
+            <label htmlFor="accNumber">
+              Account Number{" "}
+              <span className="text-xs font-light text-gray-500">
+                (Not Changable)
+              </span>
+            </label>
+            <Input disabled id="accNumber" {...register("accNumber")} />
             {errors.accNumber && (
               <ErrorMessage>{errors.accNumber.message}</ErrorMessage>
             )}
