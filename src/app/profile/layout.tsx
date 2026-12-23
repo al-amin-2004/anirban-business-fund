@@ -1,10 +1,16 @@
+import { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getAuthUser } from "@/helpers/getUser";
+import { UserProvider } from "@/providers/UserContext";
+import { AccountProvider } from "@/providers/AccountContext";
 import { SidebarProvider } from "@/providers/SidebarContext";
 import ProfileSidebar from "../_components/shared/ProfileSidebar";
 import ProfileHeader from "../_components/shared/ProfileHeader";
-import { UserProvider } from "@/providers/UserContext";
-import { getAuthUser } from "@/helpers/getUser";
-import { redirect } from "next/navigation";
-import { AccountProvider } from "@/providers/AccountContext";
+
+export const metadata: Metadata = {
+  title: "Profile",
+  description: "User profile page",
+};
 
 export default async function ProfileLayout({
   children,

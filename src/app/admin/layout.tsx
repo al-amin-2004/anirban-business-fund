@@ -1,11 +1,17 @@
+import { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getAuthUser } from "@/helpers/getUser";
 import { SidebarProvider } from "@/providers/SidebarContext";
-import AdminSidebar from "../_components/shared/AdminSidebar";
-import AdminHeader from "../_components/shared/AdminHeader";
 import { AllUsersProvider } from "@/providers/AllUsersContext";
 import { AllAccountsProvider } from "@/providers/AllAccountsContext";
 import { AllTransactionsProvider } from "@/providers/AllTransactionsContext";
-import { getAuthUser } from "@/helpers/getUser";
-import { redirect } from "next/navigation";
+import AdminSidebar from "../_components/shared/AdminSidebar";
+import AdminHeader from "../_components/shared/AdminHeader";
+
+export const metadata: Metadata = {
+  title: "Admin",
+  description: "Admin panel",
+};
 
 export default async function AdminLayout({
   children,
