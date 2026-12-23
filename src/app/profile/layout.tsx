@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   },
   title: "Profile",
   description: "User profile page",
+  robots: { index: false, follow: false },
 };
 
 export default async function ProfileLayout({

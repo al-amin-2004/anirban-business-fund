@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   },
   title: "Admin",
   description: "Admin panel",
+  robots: { index: false, follow: false },
 };
 
 export default async function AdminLayout({

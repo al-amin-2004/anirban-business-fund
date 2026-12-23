@@ -16,7 +16,8 @@ export const metadata: Metadata = {
     default: "Anirban Business Fund",
     template: "%s | Anirban Business Fund",
   },
-  description: "A helpful organization by Anirban Organization",
+  description:
+    "Anirban Business Fund brings members together through regular contributions, collective business opportunities, and a shared vision for long-term growth.",
   classification: "Teamwork",
   authors: [
     { name: "Al amin, alaminmridha2004@gmail.com" },
@@ -32,36 +33,87 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       //! Android Icons
-      { rel: "icon", type: "image/png", sizes: "48x48", url: "/favicon/android-icon-48x48.png", },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "48x48",
+        url: "/favicon/android-icon-48x48.png",
+      },
 
       //! Apple Icons
-      { rel: "apple-touch-icon", type: "image/ico", url: "/favicon/apple-icon.png", },
+      {
+        rel: "apple-touch-icon",
+        type: "image/ico",
+        url: "/favicon/apple-icon.png",
+      },
 
-       //! Favion Icons
-      { rel: "icon", type: "image/ico", url: "/favicon/favicon-dark.ico", media: '(prefers-color-scheme: dark)'},
-      { rel: "icon", type: "image/ico", url: "/favicon/favicon-light.ico", media: '(prefers-color-scheme: light)'},
-      { rel: "icon", type: "image/png", sizes: "16x16", url: "/favicon/favicon-16x16.png", },
-      { rel: "icon", type: "image/png", sizes: "32x32", url: "/favicon/favicon-32x32.png", },
-      { rel: "icon", type: "image/png", sizes: "96x96", url: "/favicon/favicon-96x96.png", },
+      //! Favion Icons
+      {
+        rel: "icon",
+        type: "image/ico",
+        url: "/favicon/favicon-dark.ico",
+        media: "(prefers-color-scheme: dark)",
+      },
+      {
+        rel: "icon",
+        type: "image/ico",
+        url: "/favicon/favicon-light.ico",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "16x16",
+        url: "/favicon/favicon-16x16.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "32x32",
+        url: "/favicon/favicon-32x32.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "96x96",
+        url: "/favicon/favicon-96x96.png",
+      },
     ],
   },
   manifest: "/favicon/manifest.json",
   openGraph: {
-    title:"Anirban Business Fund",
-    description:"A helpful organization by Anirban Organization",
-    url:"https://anirban-business-fund.vercel.app",
-    siteName:"Anirban Business Fund",
-    locale:"en_US",
-    images:[
-        { url:"/anirban-og-image.jpg",
-          width:1200,
-          height:630,
-          alt:"Anirban Business Fund",
-          type: "image/jpeg",
-          secureUrl:"https://anirban-business-fund.vercel.app/anirban-og-image.jpg"
-        }
-      ]
-  }
+    title: "Anirban Business Fund",
+    description:
+      "Anirban Business Fund brings members together through regular contributions, collective business opportunities, and a shared vision for long-term growth.",
+    url: "https://anirban-business-fund.vercel.app",
+    siteName: "Anirban Business Fund",
+    locale: "en_US",
+    images: [
+      {
+        url: "/anirban-og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Anirban Business Fund",
+        type: "image/jpeg",
+        secureUrl:
+          "https://anirban-business-fund.vercel.app/anirban-og-image.jpg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Anirban Business Fund",
+    description:
+      "Anirban Business Fund brings members together through regular contributions, collective business opportunities, and a shared vision for long-term growth.",
+    images: ["/anirban-og-image.jpg"],
+  },
+  robots: {
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
