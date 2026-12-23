@@ -108,10 +108,10 @@ const SignIn = () => {
             </label>
 
             <Link
-              href="/forgot-password"
+              href="/forget-password"
               className="text-sm font-medium text-primary hover:underline"
             >
-              Forgot password?
+              Forget password?
             </Link>
           </div>
 
