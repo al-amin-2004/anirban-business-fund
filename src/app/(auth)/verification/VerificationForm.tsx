@@ -34,6 +34,10 @@ const VerificationForm = () => {
 
   const userId = searchParams.get("userId");
 
+  // Verification type ===
+  const type =
+    searchParams.get("type") === "reset-password" ? "reset-password" : "signup";
+
   // Get Email
   useEffect(() => {
     const getInfo = async () => {
@@ -83,7 +87,7 @@ const VerificationForm = () => {
       const res = await fetch("/api/auth/verification", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId, otp }),
+        body: JSON.stringify({ userId, otp, type }),
       });
 
       const data = await res.json();
@@ -104,7 +108,11 @@ const VerificationForm = () => {
       });
 
       setTimeout(() => {
-        router.push("/");
+        if (type === "reset-password") {
+          router.push(`/forget-password/reset-password?userId=${data.userId}`);
+        } else {
+          router.push("/");
+        }
       }, 1500);
     } catch (error) {
       console.error(error);
@@ -160,7 +168,7 @@ const VerificationForm = () => {
         {/* Verify Button */}
         <Button
           onClick={handleVerify}
-          disabled={isLoading}
+          disabled={isLoading || otp.length !== 6}
           type="button"
           className="w-full flex items-center justify-center gap-2"
         >
@@ -172,6 +180,7 @@ const VerificationForm = () => {
         <button
           type="button"
           disabled={seconds > 0}
+          onClick={() => router.back()}
           className="text-sm text-muted-foreground transition-colors hover:text-primary hover:underline disabled:cursor-wait"
         >
           {seconds > 0 ? `Resend OTP in ${formatTime(seconds)}s` : "Resend OTP"}

@@ -12,10 +12,18 @@ export async function POST(req: Request) {
     await dbConnect();
 
     // Bring userId, verify code from varification page ===
-    const { userId, otp } = await req.json();
+    const { userId, otp, type = "signup" } = await req.json();
+
     if (!userId || !otp) {
       return Response.json(
         { success: false, message: "UserId and OTP are required!" },
+        { status: 400 },
+      );
+    }
+
+    if (!["signup", "reset-password"].includes(type)) {
+      return Response.json(
+        { success: false, message: "Invalid verification type." },
         { status: 400 },
       );
     }
@@ -56,9 +64,13 @@ export async function POST(req: Request) {
 
     // Token set with JWT in cookie ===
     if (!jwtSecret) throw new Error("JWT_SECRET is not defiend!");
-    const token = jwt.sign({ userId: user._id, role: user.role }, jwtSecret, {
-      expiresIn: "40d",
-    });
+    const token = jwt.sign(
+      { userId: user._id, fullName: user.fullName, role: user.role },
+      jwtSecret,
+      {
+        expiresIn: "40d",
+      },
+    );
 
     const cookieStore = await cookies();
     cookieStore.set("auth_token", token, {
@@ -71,7 +83,7 @@ export async function POST(req: Request) {
     });
 
     return Response.json(
-      { success: true, message: "Email verified successfully." },
+      { success: true, userId, message: "Email verified successfully." },
       { status: 200 },
     );
   } catch (error) {

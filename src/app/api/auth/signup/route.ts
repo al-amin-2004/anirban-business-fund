@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       const verifyCode = Math.floor(100000 + Math.random() * 900000).toString();
       const hashedCode = await bcrypt.hash(verifyCode, 10);
       const expiryDate = new Date();
-      expiryDate.setMinutes(expiryDate.getMinutes() + 2);
+      expiryDate.setMinutes(expiryDate.getMinutes() + 3);
 
       // Remove previous OTP ===
       await ValidationModel.deleteMany({

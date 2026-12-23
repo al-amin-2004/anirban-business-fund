@@ -1,11 +1,19 @@
 import { z } from "zod";
 import { passwordValidation } from "./commonSchema";
 
-export const changePasswordSchema = z
+export const resetPasswordSchema = z
   .object({
-    currentPassword: z.string().min(1, "Current password is required"),
     newPassword: passwordValidation,
-    confirmPassword: z.string().min(1, "Please confirm your new password"),
+    confirmPassword: passwordValidation,
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+export const changePasswordSchema = resetPasswordSchema
+  .extend({
+    currentPassword: z.string().min(1, "Current password is required"),
   })
   .superRefine((data, ctx) => {
     if (data.newPassword === data.currentPassword) {
@@ -13,14 +21,6 @@ export const changePasswordSchema = z
         code: "custom",
         message: "New password must be different from current password",
         path: ["newPassword"],
-      });
-    }
-
-    if (data.newPassword !== data.confirmPassword) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Passwords do not match",
-        path: ["confirmPassword"],
       });
     }
   });

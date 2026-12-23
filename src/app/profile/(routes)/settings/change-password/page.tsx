@@ -30,6 +30,7 @@ const Page = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<ChangePasswordFormData>({
     resolver: zodResolver(changePasswordSchema),
@@ -54,6 +55,12 @@ const Page = () => {
       }
 
       toast.add({ type: "success", description: data.message });
+      reset();
+      setShowPassword({
+        current: false,
+        new: false,
+        confirm: false,
+      });
     } catch (error) {
       console.error(error);
       toast.add({
