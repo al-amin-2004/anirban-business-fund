@@ -8,6 +8,10 @@ import ProfileSidebar from "../_components/shared/ProfileSidebar";
 import ProfileHeader from "../_components/shared/ProfileHeader";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/profile",
+    languages: { en: "/en", bn: "/bn" },
+  },
   title: "Profile",
   description: "User profile page",
 };

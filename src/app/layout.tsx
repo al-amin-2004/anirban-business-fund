@@ -7,6 +7,11 @@ import { Toaster } from "@/components/ui/toast";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://anirban-business-fund.vercel.app"),
+  alternates: {
+    canonical: "/",
+    languages: { en: "/en", bn: "/bn" },
+  },
   title: {
     default: "Anirban Business Fund",
     template: "%s | Anirban Business Fund",

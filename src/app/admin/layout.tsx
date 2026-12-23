@@ -9,6 +9,10 @@ import AdminSidebar from "../_components/shared/AdminSidebar";
 import AdminHeader from "../_components/shared/AdminHeader";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/admin",
+    languages: { en: "/en", bn: "/bn" },
+  },
   title: "Admin",
   description: "Admin panel",
 };
