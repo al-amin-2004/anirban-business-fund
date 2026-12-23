@@ -197,7 +197,7 @@ export const sendVerificationEmail = async (email: string, code: string) => {
                           "
                         >
                           This verification code will expire in
-                          <strong>2 minutes</strong>.
+                          <strong>3 minutes</strong>.
                         </div>
 
                         <p
