@@ -9,9 +9,9 @@ const Hero = () => {
       <div className="container h-screen flex flex-col lg:flex-row gap-10">
         {/* Left Side of Hero Section */}
         <div className="lg:flex-5/12 space-y-6 lg:space-y-9 mt-4 lg:mt-18">
-          <p className="font-semibold text-xl lg:text-2xl text-primary text-center md:text-start">
+          <h1 className="font-semibold text-xl lg:text-2xl text-primary text-center md:text-start">
             ANIRBAN BUSINESS FUND
-          </p>
+          </h1>
 
           <h2 className="text-4xl md:text-6xl font-semibold md:font-bold lg:pe-20 md:leading-18">
             Building a Fund. Growing Together.
