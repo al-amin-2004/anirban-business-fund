@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { IUser } from "@/types";
-import { EllipsisVertical } from "lucide-react";
+import { EllipsisVertical, Users } from "lucide-react";
 import { useAllUsers } from "@/providers/AllUsersContext";
 import { useAllAccounts } from "@/providers/AllAccountsContext";
 import Loader from "@/components/ui/loader";
@@ -59,14 +59,29 @@ const Page = () => {
         description="Manage ABF members and membership status information."
       />
 
-      {/* Filters */}
-      <Input
-        type="text"
-        placeholder="Search by name, username or email..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="md:max-w-90"
-      />
+      <div className="sm:flex justify-between items-center space-x-2 space-y-2">
+        {/* Total members */}
+        <div className="flex items-center gap-1.5">
+          <Users />
+          <strong>
+            {
+              allUsers.filter(
+                (user) => user.role === "member" || user.role === "treasurer",
+              ).length
+            }
+          </strong>
+          <p className="text-sm">Members</p>
+        </div>
+
+        {/* Filters */}
+        <Input
+          type="text"
+          placeholder="Search by name, username or email..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="md:max-w-90"
+        />
+      </div>
 
       <section className="border rounded-xl overflow-hidden">
         <table className="w-full table-fixed">

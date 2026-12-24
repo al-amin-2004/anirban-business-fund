@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { IAccount, Status } from "@/types";
-import { EllipsisVertical } from "lucide-react";
+import { CreditCardCheck, EllipsisVertical } from "lucide-react";
 import { useAllUsers } from "@/providers/AllUsersContext";
 import { useAllAccounts } from "@/providers/AllAccountsContext";
 import { Option, Select } from "@/app/_components/ui/Select";
@@ -71,28 +71,37 @@ const Page = () => {
         description="Manage ABF accounts and their information."
       />
 
-      {/* Filters */}
-      <section className="flex items-center gap-4">
-        <Input
-          type="text"
-          placeholder="Search by acc name, acc number, owner's username..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="md:max-w-100"
-        />
+      <section className="sm:flex justify-between items-center space-x-2 space-y-2">
+        {/* Total accounts */}
+        <div className="flex items-center gap-1.5">
+          <CreditCardCheck />
+          <strong>{allAccounts.length}</strong>
+          <p className="text-sm">Accounts</p>
+        </div>
 
-        <Select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value as "all" | Status)}
-          className="md:max-w-50"
-        >
-          <Option value="all">All Statuses</Option>
-          {accStatus.map((s) => (
-            <Option key={s} value={s}>
-              {s}
-            </Option>
-          ))}
-        </Select>
+        {/* Filters */}
+        <div className="sm:flex items-center gap-4">
+          <Input
+            type="text"
+            placeholder="Search by acc name, acc number, owner's username..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="md:max-w-100 lg:min-w-100"
+          />
+
+          <Select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as "all" | Status)}
+            className="md:max-w-50 md:min-w-40"
+          >
+            <Option value="all">All Statuses</Option>
+            {accStatus.map((s) => (
+              <Option key={s} value={s}>
+                {s}
+              </Option>
+            ))}
+          </Select>
+        </div>
       </section>
 
       <section className="border rounded-xl overflow-hidden">

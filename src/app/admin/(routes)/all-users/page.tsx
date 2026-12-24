@@ -5,7 +5,7 @@ import { RoleBadge } from "@/app/_components/ui/RoleBadge";
 import { Option, Select } from "@/app/_components/ui/Select";
 import { IUser, Role } from "@/types";
 import { role } from "@/constants/user";
-import { EllipsisVertical } from "lucide-react";
+import { EllipsisVertical, Users } from "lucide-react";
 import { useAllUsers } from "@/providers/AllUsersContext";
 import PagesTitle from "@/app/_components/ui/PagesTitle";
 import Input from "@/app/_components/ui/Input";
@@ -62,28 +62,37 @@ const Page = () => {
         description="Manage ABF all Users information."
       />
 
-      {/* Filters */}
-      <section className="flex items-center gap-4">
-        <Input
-          type="text"
-          placeholder="Search by name, username or email..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="md:max-w-90"
-        />
+      <section className="sm:flex justify-between items-center space-x-2 space-y-2">
+        {/* Total Users */}
+        <div className="flex items-center gap-1.5">
+          <Users />
+          <strong>{allUsers.length}</strong>
+          <p className="text-sm">Users</p>
+        </div>
 
-        <Select
-          value={roleFilter}
-          onChange={(e) => setRoleFilter(e.target.value as "all" | Role)}
-          className="md:max-w-50"
-        >
-          <Option value="all">All Roles</Option>
-          {role.map((r) => (
-            <Option key={r} value={r}>
-              {r}
-            </Option>
-          ))}
-        </Select>
+        {/* Filters */}
+        <div className="sm:flex items-center gap-4">
+          <Input
+            type="text"
+            placeholder="Search by name, username or email..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="md:max-w-90 lg:min-w-90"
+          />
+
+          <Select
+            value={roleFilter}
+            onChange={(e) => setRoleFilter(e.target.value as "all" | Role)}
+            className="md:max-w-50 md:min-w-40"
+          >
+            <Option value="all">All Roles</Option>
+            {role.map((r) => (
+              <Option key={r} value={r}>
+                {r}
+              </Option>
+            ))}
+          </Select>
+        </div>
       </section>
 
       <section className="border rounded-xl overflow-hidden">
